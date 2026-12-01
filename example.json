@@ -1,0 +1,61 @@
+{
+  "request": {
+    "minimum_requests": 100,
+    "max_increase_bps": 50,
+    "windows": [
+      {
+        "id": "search",
+        "control": {
+          "requests": 1000,
+          "errors": 10
+        },
+        "canary": {
+          "requests": 1000,
+          "errors": 20
+        }
+      },
+      {
+        "id": "checkout",
+        "control": {
+          "requests": 1000,
+          "errors": 10
+        },
+        "canary": {
+          "requests": 99,
+          "errors": 0
+        }
+      },
+      {
+        "id": "results",
+        "control": {
+          "requests": 1000,
+          "errors": 10
+        },
+        "canary": {
+          "requests": 1000,
+          "errors": 15
+        }
+      }
+    ]
+  },
+  "result": {
+    "decision": "hold",
+    "windows": [
+      {
+        "id": "search",
+        "status": "breach",
+        "increase_bps": 100
+      },
+      {
+        "id": "checkout",
+        "status": "insufficient_exposure",
+        "increase_bps": null
+      },
+      {
+        "id": "results",
+        "status": "pass",
+        "increase_bps": 50
+      }
+    ]
+  }
+}

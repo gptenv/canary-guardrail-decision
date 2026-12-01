@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "minimum_requests": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "max_increase_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "windows": {
+      "minItems": 1,
+      "maxItems": 120,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "control": {
+            "type": "object",
+            "properties": {
+              "requests": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "errors": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            },
+            "required": [
+              "requests",
+              "errors"
+            ],
+            "additionalProperties": false
+          },
+          "canary": {
+            "type": "object",
+            "properties": {
+              "requests": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "errors": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            },
+            "required": [
+              "requests",
+              "errors"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "control",
+          "canary"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "minimum_requests",
+    "max_increase_bps",
+    "windows"
+  ],
+  "additionalProperties": false
+}
